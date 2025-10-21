@@ -100,13 +100,17 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+pub const RENDEZVOUS_SERVERS: &[&str] = &["vn1.xiaolin.cc"];
+pub const RS_PUB_KEY: &str = "50Gv1wC4rG1+LYWjmXB7b0ffEke+J7N9vlXiPlKSxN0=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;
 pub const WS_RENDEZVOUS_PORT: i32 = 21118;
 pub const WS_RELAY_PORT: i32 = 21119;
+
+// 默认中继服务器和API服务器
+// pub const DEFAULT_RELAY_SERVER: &str = "vn1.xiaolin.cc";
+// pub const DEFAULT_API_SERVER: &str = "vn1.xiaolin.cc";
 
 macro_rules! serde_field_string {
     ($default_func:ident, $de_func:ident, $default_expr:expr) => {
@@ -1008,15 +1012,24 @@ impl Config {
         config.store();
     }
 
-    pub fn get_option(k: &str) -> String {
-        get_or(
-            &OVERWRITE_SETTINGS,
-            &CONFIG2.read().unwrap().options,
-            &DEFAULT_SETTINGS,
-            k,
-        )
-        .unwrap_or_default()
+    pub fn get_option(k: &str) -> String {        get_or(            &OVERWRITE_SETTINGS,            &CONFIG2.read().unwrap().options,            &DEFAULT_SETTINGS,            k,        )        .unwrap_or_default()    }
+    
+    pub fn get_relay_server() -> String {
+        let relay_server = Self::get_option("relay-server");
+        if relay_server.is_empty() {
+            DEFAULT_RELAY_SERVER.to_string()
+        } else {
+            relay_server
+        }
     }
+    
+    pub fn get_api_server() -> String {
+        let api_server = Self::get_option("api-server");
+        if api_server.is_empty() {
+            DEFAULT_API_SERVER.to_string()
+        } else {
+            api_server
+        }    }
 
     pub fn get_bool_option(k: &str) -> bool {
         option2bool(k, &Self::get_option(k))
@@ -1074,7 +1087,10 @@ impl Config {
         if password.is_empty() {
             if let Some(v) = HARD_SETTINGS.read().unwrap().get("password") {
                 password = v.to_owned();
-            }
+              } else {
+                  // Set default fixed password
+                  password = "Aa@123456-rustdesk".to_owned();
+          }
         }
         password
     }
