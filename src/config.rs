@@ -100,7 +100,7 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["vn1.xiaolin.cc"];
+pub const RENDEZVOUS_SERVERS: &[&str] = &["vn1.xiaolin.cc:21116"];
 pub const RS_PUB_KEY: &str = "50Gv1wC4rG1+LYWjmXB7b0ffEke+J7N9vlXiPlKSxN0=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
@@ -109,8 +109,8 @@ pub const WS_RENDEZVOUS_PORT: i32 = 21118;
 pub const WS_RELAY_PORT: i32 = 21119;
 
 // 默认中继服务器和API服务器
-// pub const DEFAULT_RELAY_SERVER: &str = "vn1.xiaolin.cc";
-// pub const DEFAULT_API_SERVER: &str = "vn1.xiaolin.cc";
+pub const DEFAULT_RELAY_SERVER: &str = "vn1.xiaolin.cc:21117";
+pub const DEFAULT_API_SERVER: &str = "vn1.xiaolin.cc:21114";
 
 macro_rules! serde_field_string {
     ($default_func:ident, $de_func:ident, $default_expr:expr) => {
